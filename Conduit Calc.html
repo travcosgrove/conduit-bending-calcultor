@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1702374964071854"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conduit Offset Bending Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2c3e50; /* Darker background for a "tool" feel */
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        h1, h2 { text-align: center; color: #e67e22; } /* Orange accent, classic construction vibe */
+        p.subtitle { text-align: center; font-size: 0.9em; color: #7f8c8d; margin-top: -10px; margin-bottom: 20px;}
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #2c3e50; }
+        input, select { 
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid #bdc3c7; 
+            border-radius: 4px; 
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+        input:focus, select:focus { border-color: #e67e22; outline: none; }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+        button:hover { background: #d35400; }
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #fdf2e9;
+            border-left: 5px solid #e67e22;
+            display: none;
+        }
+        .result p { margin: 10px 0; font-size: 1.1em; }
+        .result span { font-weight: bold; font-size: 1.3em; color: #d35400; }
+        
+        /* Google Ads Placeholder */
+        .ad-space {
+            width: 100%;
+            max-width: 500px;
+            height: 90px;
+            background: #ecf0f1;
+            border: 2px dashed #95a5a6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ad-space">
+        Google AdSense Unit (Header)<br>
+        <small>Insert your &lt;ins&gt; tag here</small>
+    </div>
+
+    <div class="container">
+        <h1>Offset Bending Calculator</h1>
+        <p class="subtitle">Quick calculations for distance between marks and total shrink.</p>
+        
+        <div class="form-group">
+            <label for="offset">Offset Depth (Inches)</label>
+            <input type="number" id="offset" step="0.125" placeholder="e.g., 6.5">
+        </div>
+
+        <div class="form-group">
+            <label for="angle">Bend Angle</label>
+            <select id="angle">
+                <option value="10">10° Bend</option>
+                <option value="22.5">22.5° Bend</option>
+                <option value="30" selected>30° Bend</option>
+                <option value="45">45° Bend</option>
+                <option value="60">60° Bend</option>
+            </select>
+        </div>
+        
+        <button onclick="calculateBend()">Calculate Marks</button>
+
+        <div class="result" id="result-box">
+            <h2>Bend Details</h2>
+            <p>Distance Between Marks: <br><span id="out-distance"></span></p>
+            <p>Total Shrink: <br><span id="out-shrink"></span></p>
+        </div>
+    </div>
+
+    <div class="ad-space">
+        Google AdSense Unit (Footer)<br>
+        <small>Insert your &lt;ins&gt; tag here</small>
+    </div>
+
+    <script>
+        // Standard field multipliers and shrink rates per inch of offset
+        const bendData = {
+            "10": { multiplier: 6.0, shrinkPerInch: 0.0625 },   // 1/16" shrink
+            "22.5": { multiplier: 2.6, shrinkPerInch: 0.1875 }, // 3/16" shrink
+            "30": { multiplier: 2.0, shrinkPerInch: 0.25 },     // 1/4" shrink
+            "45": { multiplier: 1.4, shrinkPerInch: 0.375 },    // 3/8" shrink
+            "60": { multiplier: 1.2, shrinkPerInch: 0.5 }       // 1/2" shrink
+        };
+
+        function calculateBend() {
+            const offset = parseFloat(document.getElementById('offset').value);
+            const angle = document.getElementById('angle').value;
+
+            if (isNaN(offset) || offset <= 0) {
+                alert("Please enter a valid offset depth.");
+                return;
+            }
+
+            // Retrieve the correct multiplier and shrink rate
+            const multiplier = bendData[angle].multiplier;
+            const shrinkRate = bendData[angle].shrinkPerInch;
+
+            // Calculate exact numbers
+            const distance = offset * multiplier;
+            const shrink = offset * shrinkRate;
+
+            // Format to 2 decimal places for easy reading on the tape measure
+            document.getElementById('out-distance').innerText = distance.toFixed(2) + " inches";
+            document.getElementById('out-shrink').innerText = shrink.toFixed(2) + " inches";
+            
+            document.getElementById('result-box').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
